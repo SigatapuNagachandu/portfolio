@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sigatapu Nagachandu | Portfolio</title>
+    <meta name="description"
+        content="Portfolio of Sigatapu Nagachandu – Computer Science Engineer, Full Stack Developer, and Problem Solver." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- ===== PARTICLES BACKGROUND ===== -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ===== 3D GEOMETRIC CANVAS ===== -->
+    <canvas id="geo-canvas"></canvas>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav id="navbar">
+        <div class="nav-logo">S<span class="gold">N</span></div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#training">Training</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section id="hero">
+        <div class="hero-content">
+            <p class="hero-greeting">Hello, I'm</p>
+            <h1 class="hero-name">Sigatapu <span class="gold">Nagachandu</span></h1>
+            <div class="hero-title-wrapper">
+                <span class="hero-title-static">I build </span>
+                <span class="hero-title-dynamic" id="typed-text"></span><span class="cursor">|</span>
+            </div>
+            <p class="hero-sub">A passionate Computer Science Engineer crafting elegant digital experiences through
+                clean code and innovative solutions.</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary ripple magnetic">View Projects</a>
+                <a href="#contact" class="btn btn-outline ripple magnetic">Get In Touch</a>
+                <button class="btn btn-cv ripple magnetic" id="view-resume-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    View Resume
+                </button>
+                <a href="Sigatapu_Nagachandu_CV.pdf" download class="btn btn-cv ripple magnetic" id="download-cv">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Download CV
+                </a>
+            </div>
+            <div class="hero-socials">
+                <a href="https://github.com/SigatapuNagachandu" target="_blank" id="hero-github" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/naga-chandu" target="_blank" id="hero-linkedin"
+                    aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                    </svg>
+                </a>
+                <a href="mailto:chandu457303@gmail.com" id="hero-email" aria-label="Email">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-.904.732-1.636 1.636-1.636h.749L12 11.73l9.615-7.909h.749A1.636 1.636 0 0124 5.457z" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+        <!-- 3D Floating geo shape replaces avatar -->
+        <div class="hero-geo" id="hero-geo">
+            <div class="geo-scene">
+                <div class="geo-cube">
+                    <div class="geo-face geo-front"></div>
+                    <div class="geo-face geo-back"></div>
+                    <div class="geo-face geo-left"></div>
+                    <div class="geo-face geo-right"></div>
+                    <div class="geo-face geo-top"></div>
+                    <div class="geo-face geo-bottom"></div>
+                </div>
+            </div>
+            <div class="geo-rings">
+                <div class="geo-ring geo-ring-1"></div>
+                <div class="geo-ring geo-ring-2"></div>
+                <div class="geo-ring geo-ring-3"></div>
+            </div>
+            <div class="geo-orbs">
+                <div class="geo-orb geo-orb-1"></div>
+                <div class="geo-orb geo-orb-2"></div>
+                <div class="geo-orb geo-orb-3"></div>
+                <div class="geo-orb geo-orb-4"></div>
+                <div class="geo-orb geo-orb-5"></div>
+            </div>
+            <div class="geo-glow"></div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-dot"></div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="section">
+        <div class="section-header">
+            <span class="section-tag">Who I Am</span>
+            <h2 class="section-title">About <span class="gold">Me</span></h2>
+        </div>
+        <div class="about-grid">
+            <div class="about-text glass-card">
+                <p>I'm <strong class="gold">Sigatapu Nagachandu</strong>, a Computer Science and Engineering
+                    undergraduate at Lovely Professional University, Punjab. I'm driven by curiosity and a passion for
+                    building meaningful software.</p>
+                <p>With a solid grounding in Data Structures, Algorithms, and Full Stack development, I love turning
+                    complex problems into elegant, efficient solutions. From AI-powered chatbots to transport planning
+                    systems, I bring ideas to life through code.</p>
+                <p>Beyond coding, I believe in leadership, team collaboration, and continuous learning — qualities I
+                    bring to every project I undertake.</p>
+                <div class="about-stats">
+                    <div class="stat">
+                        <span class="stat-num gold">3+</span>
+                        <span class="stat-label">Projects Built</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num gold">4</span>
+                        <span class="stat-label">Certifications</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num gold">6.3</span>
+                        <span class="stat-label">CGPA</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-details glass-card">
+                <h3>Quick Info</h3>
+                <ul class="info-list">
+                    <li><span class="info-icon">🎓</span><span><strong>Degree:</strong> B.Tech – CSE</span></li>
+                    <li><span class="info-icon">🏛️</span><span><strong>University:</strong> Lovely Professional
+                            University</span></li>
+                    <li><span class="info-icon">📍</span><span><strong>Location:</strong> Phagwara, Punjab</span></li>
+                    <li><span class="info-icon">📧</span><span><strong>Email:</strong> chandu457303@gmail.com</span>
+                    </li>
+                    <li><span class="info-icon">📱</span><span><strong>Phone:</strong> +91 9682301189</span></li>
+                    <li><span class="info-icon">🏆</span><span><strong>Achievement:</strong> Winner – Interdepartmental
+                            Volleyball Tournament</span></li>
+                </ul>
+                <a href="mailto:chandu457303@gmail.com" class="btn btn-primary"
+                    style="margin-top:1.5rem;display:inline-block;">Hire Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills" class="section">
+        <div class="section-header">
+            <span class="section-tag">What I Know</span>
+            <h2 class="section-title">My <span class="gold">Skills</span></h2>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-category glass-card">
+                <h3>💻 Languages</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">C</span>
+                    <span class="skill-tag">C++</span>
+                    <span class="skill-tag">Java</span>
+                    <span class="skill-tag">Python</span>
+                </div>
+            </div>
+            <div class="skill-category glass-card">
+                <h3>🌐 Frameworks & Web</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">HTML</span>
+                    <span class="skill-tag">CSS</span>
+                    <span class="skill-tag">Tailwind CSS</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">Node.JS</span>
+                    <span class="skill-tag">Express.JS</span>
+                    <span class="skill-tag">PHP</span>
+                </div>
+            </div>
+            <div class="skill-category glass-card">
+                <h3>🧠 CS Fundamentals</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">DSA</span>
+                    <span class="skill-tag">Graph Algorithms</span>
+                    <span class="skill-tag">OOP</span>
+                    <span class="skill-tag">Problem Solving</span>
+                </div>
+            </div>
+            <div class="skill-category glass-card">
+                <h3>🤝 Soft Skills</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Leadership</span>
+                    <span class="skill-tag">Problem Solving</span>
+                    <span class="skill-tag">Team Management</span>
+                    <span class="skill-tag">Adaptability</span>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="section">
+        <div class="section-header">
+            <span class="section-tag">What I've Built</span>
+            <h2 class="section-title">Featured <span class="gold">Projects</span></h2>
+        </div>
+        <div class="projects-grid">
+
+            <div class="project-card glass-card">
+                <div class="project-num gold">01</div>
+                <div class="project-header">
+                    <h3>Public Transport Planner</h3>
+                    <span class="project-date">Apr '25 – Jun '25</span>
+                </div>
+                <p class="project-desc">A responsive web application enabling users to plan optimal travel routes
+                    between cities using graph traversal algorithms. Features a multi-criteria filtering system
+                    comparing transport modes based on time and cost, with real-time route recommendations.</p>
+                <div class="project-tags">
+                    <span class="project-tag">HTML</span>
+                    <span class="project-tag">CSS</span>
+                    <span class="project-tag">JavaScript</span>
+                    <span class="project-tag">DSA</span>
+                </div>
+                <div class="project-highlights">
+                    <span>✦ Graph Traversal Algorithms</span>
+                    <span>✦ Multi-criteria Route Filtering</span>
+                    <span>✦ Responsive UI</span>
+                </div>
+            </div>
+
+            <div class="project-card glass-card">
+                <div class="project-num gold">02</div>
+                <div class="project-header">
+                    <h3>Energy Saver AI Chatbot</h3>
+                    <span class="project-date">Feb '25 – Apr '25</span>
+                </div>
+                <p class="project-desc">A domain-specific conversational AI focused on energy efficiency. Leverages
+                    OpenAI API with custom prompt engineering to deliver actionable insights on reducing electricity
+                    usage, allowing users to input household patterns for tailored, real-time optimization strategies.</p>
+                <div class="project-tags">
+                    <span class="project-tag">Python</span>
+                    <span class="project-tag">OpenAI API</span>
+                    <span class="project-tag">HTML</span>
+                    <span class="project-tag">CSS</span>
+                </div>
+                <div class="project-highlights">
+                    <span>✦ OpenAI API Integration</span>
+                    <span>✦ Custom Prompt Engineering</span>
+                    <span>✦ Real-time Optimization</span>
+                </div>
+            </div>
+
+            <div class="project-card glass-card">
+                <div class="project-num gold">03</div>
+                <div class="project-header">
+                    <h3>Job Recruitment Platform</h3>
+                    <span class="project-date">Mar '25 – Apr '25</span>
+                </div>
+                <p class="project-desc">A professional networking platform connecting job seekers and recruiters with a
+                    seamless user experience. Built with a PHP backend for seamless employer-candidate matching based on
+                    job descriptions and skill profiles, with dynamic search & filtering for job scouting.</p>
+                <div class="project-tags">
+                    <span class="project-tag">HTML</span>
+                    <span class="project-tag">Tailwind CSS</span>
+                    <span class="project-tag">PHP</span>
+                </div>
+                <div class="project-highlights">
+                    <span>✦ PHP Backend</span>
+                    <span>✦ Dynamic Search & Filtering</span>
+                    <span>✦ Job Matching System</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== TRAINING ===== -->
+    <section id="training" class="section">
+        <div class="section-header">
+            <span class="section-tag">Growth & Learning</span>
+            <h2 class="section-title">Summer <span class="gold">Training</span></h2>
+        </div>
+        <div class="training-grid">
+
+            <div class="training-card glass-card">
+                <div class="training-icon">📚</div>
+                <div>
+                    <h3>Data Structures & Algorithms</h3>
+                    <span class="training-date">Jun '25 – Jul '25 | Summer Training</span>
+                    <p>Completed an intensive 40-day skill development program covering core data structures and
+                        algorithmic problem solving. Worked on arrays, linked lists, stacks, queues, trees, graphs,
+                        sorting and searching techniques through daily problem solving and mini-assignments to strengthen
+                        logic-building and improve coding efficiency.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Certificates -->
+        <div class="section-header" style="margin-top:4rem;">
+            <span class="section-tag">Credentials</span>
+            <h2 class="section-title">Certi<span class="gold">ficates</span></h2>
+        </div>
+        <div class="certs-grid">
+            <div class="cert-card glass-card">
+                <div class="cert-logo">🎓</div>
+                <div>
+                    <h4>Formal Language of Automation Theory</h4>
+                    <p>Infosys</p>
+                    <span class="cert-date">Sep '25</span>
+                </div>
+            </div>
+            <div class="cert-card glass-card">
+                <div class="cert-logo">🔒</div>
+                <div>
+                    <h4>Privacy and Security in Online Social Media</h4>
+                    <p>NPTEL</p>
+                    <span class="cert-date">Apr '25</span>
+                </div>
+            </div>
+            <div class="cert-card glass-card">
+                <div class="cert-logo">📡</div>
+                <div>
+                    <h4>Computer Communication</h4>
+                    <p>CourseEra</p>
+                    <span class="cert-date">Nov '24</span>
+                </div>
+            </div>
+            <div class="cert-card glass-card">
+                <div class="cert-logo">💻</div>
+                <div>
+                    <h4>Responsive Web Design (HTML & CSS)</h4>
+                    <p>FreeCodeCamp</p>
+                    <span class="cert-date">Apr '23</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ACHIEVEMENTS ===== -->
+    <section id="achievements" class="section">
+        <div class="section-header">
+            <span class="section-tag">Beyond the Screen</span>
+            <h2 class="section-title">Achieve<span class="gold">ments</span></h2>
+        </div>
+        <div class="achievements-grid">
+            <div class="achievement-card glass-card">
+                <div class="achievement-icon">🥇</div>
+                <div class="achievement-content">
+                    <h3>Winner – Interdepartmental Volleyball Tournament</h3>
+                    <span class="achievement-date">Mar '26</span>
+                    <p>Won the Interdepartmental Volleyball Tournament, showcasing leadership, teamwork, and competitive
+                        spirit on the court.</p>
+                </div>
+            </div>
+            <div class="achievement-card glass-card">
+                <div class="achievement-icon">🥈</div>
+                <div class="achievement-content">
+                    <h3>2nd Prize – Volleyball Club Tournament</h3>
+                    <span class="achievement-date">Nov '25</span>
+                    <p>Achieved 2nd place in the University Volleyball Club Tournament, demonstrating collaboration and
+                        athletic excellence beyond academics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EDUCATION ===== -->
+    <section id="education" class="section">
+        <div class="section-header">
+            <span class="section-tag">My Journey</span>
+            <h2 class="section-title">Edu<span class="gold">cation</span></h2>
+        </div>
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card glass-card">
+                    <span class="timeline-date">Aug '23 – Present</span>
+                    <h3>B.Tech – Computer Science & Engineering</h3>
+                    <h4 class="gold">Lovely Professional University</h4>
+                    <p>Phagwara, Punjab</p>
+                    <span class="timeline-badge">CGPA: 6.3</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card glass-card">
+                    <span class="timeline-date">Mar '22 – May '23</span>
+                    <h3>Intermediate – PCM</h3>
+                    <h4 class="gold">Army Public School</h4>
+                    <p>Udhampur, Jammu & Kashmir</p>
+                    <span class="timeline-badge">84.4%</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card glass-card">
+                    <span class="timeline-date">Mar '20 – May '21</span>
+                    <h3>Matriculation</h3>
+                    <h4 class="gold">Army Public School</h4>
+                    <p>Sukna, West Bengal</p>
+                    <span class="timeline-badge">97.3%</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="section">
+        <div class="section-header">
+            <span class="section-tag">Let's Talk</span>
+            <h2 class="section-title">Get In <span class="gold">Touch</span></h2>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info glass-card">
+                <h3>Open to Opportunities</h3>
+                <p>Whether it's a project collaboration, internship, or just a friendly tech chat — my inbox is always
+                    open!</p>
+                <div class="contact-links">
+                    <a href="mailto:chandu457303@gmail.com" class="contact-link" id="contact-email">
+                        <span>📧</span>
+                        <span>chandu457303@gmail.com</span>
+                    </a>
+                    <a href="tel:+919682301189" class="contact-link" id="contact-phone">
+                        <span>📱</span>
+                        <span>+91 9682301189</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/naga-chandu" target="_blank" class="contact-link"
+                        id="contact-linkedin">
+                        <span>💼</span>
+                        <span>linkedin.com/in/naga-chandu</span>
+                    </a>
+                    <a href="https://github.com/SigatapuNagachandu" target="_blank" class="contact-link"
+                        id="contact-github">
+                        <span>🐙</span>
+                        <span>github.com/SigatapuNagachandu</span>
+                    </a>
+                </div>
+            </div>
+            <form class="contact-form glass-card" id="contact-form">
+                <h3>Send a Message</h3>
+                <div class="form-group">
+                    <input type="text" id="form-name" placeholder="Your Name" required />
+                </div>
+                <div class="form-group">
+                    <input type="email" id="form-email" placeholder="Your Email" required />
+                </div>
+                <div class="form-group">
+                    <input type="text" id="form-subject" placeholder="Subject" />
+                </div>
+                <div class="form-group">
+                    <textarea id="form-message" placeholder="Your Message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" id="form-submit">Send Message ✉️</button>
+                <p class="form-note" id="form-response"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-logo">S<span class="gold">N</span></div>
+            <p>Designed &amp; Built by <span class="gold">Sigatapu Nagachandu</span></p>
+            <p class="footer-sub">© 2025 · All rights reserved</p>
+            <div class="footer-links">
+                <a href="https://github.com/SigatapuNagachandu" target="_blank">GitHub</a>
+                <a href="https://www.linkedin.com/in/naga-chandu" target="_blank">LinkedIn</a>
+                <a href="mailto:chandu457303@gmail.com">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== RESUME MODAL ===== -->
+    <div id="resume-modal" class="resume-modal" role="dialog" aria-modal="true" aria-label="Resume Viewer">
+        <div class="resume-modal-inner">
+            <div class="resume-modal-header">
+                <h3>📄 Sigatapu Nagachandu — Resume</h3>
+                <div class="resume-modal-actions">
+                    <a href="Sigatapu_Nagachandu_CV.pdf" download class="btn btn-cv" id="modal-download-btn">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        Download
+                    </a>
+                    <button class="resume-close-btn" id="resume-close-btn" aria-label="Close">✕</button>
+                </div>
+            </div>
+            <div class="resume-modal-body">
+                <embed src="Sigatapu_Nagachandu_CV.pdf" type="application/pdf" width="100%" height="100%"
+                    id="resume-embed" />
+                <div class="resume-fallback" id="resume-fallback">
+                    <p>📄 Your browser couldn't display the PDF inline.</p>
+                    <a href="Sigatapu_Nagachandu_CV.pdf" target="_blank" class="btn btn-primary">Open PDF in New Tab</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button id="back-to-top" aria-label="Back to top">↑</button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
